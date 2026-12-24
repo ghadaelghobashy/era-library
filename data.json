@@ -44,25 +44,13 @@
           "title": "حل امتحانات",
           "pdfs": [],
           "subgroups": [],
-          "links": [
-            {
-              "title": "تجربة لينك",
-              "description": "سطر بيقول اللينك ده إيه بالظبط",
-              "url": "https://www.youtube.com/"
-            }
-          ]
+          "links": []
         },
         {
           "title": "حل تدريبات",
           "pdfs": [],
           "subgroups": [],
-          "links": [
-            {
-              "title": "تجربة لينك",
-              "description": "سطر بيقول اللينك ده إيه بالظبط",
-              "url": "https://www.youtube.com/"
-            }
-          ]
+          "links": []
         }
       ]
     }
