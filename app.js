@@ -319,6 +319,13 @@
     var footer = document.getElementById('footerText');
     if (footer) footer.textContent = data.footer || '';
 
+    if (page === 'index.html') {
+      renderHome(main, data);
+      buildDrawer(data, page);
+      document.title = ((data.home && data.home.title) || data.siteName || 'ERA library') + ' — مكتبة الكيمياء';
+      return;
+    }
+
     var found = findPage(data.sections || [], page);
     if (!found) {
       main.appendChild(el('p', 'empty', 'مفيش صفحة بالاسم ده'));
@@ -328,13 +335,10 @@
 
     if (found.section) main.className = 'section-' + found.section.family;
 
-    if (page === 'index.html') renderHome(main, data);
-    else renderNode(main, found);
+    renderNode(main, found);
 
     buildDrawer(data, page);
-    document.title = (page === 'index.html'
-      ? ((data.home && data.home.title) || data.siteName || 'ERA library') + ' — مكتبة الكيمياء'
-      : found.node.title + ' — ' + (data.siteName || 'ERA library'));
+    document.title = found.node.title + ' — ' + (data.siteName || 'ERA library');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
