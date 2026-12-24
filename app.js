@@ -142,9 +142,10 @@
     var box = el('div', 'group');
     box.appendChild(el('h3', 'group-title', group.title));
 
+    var hasSubgroups = (group.subgroups || []).length > 0;
     if (group.pdfs && group.pdfs.length) box.appendChild(pdfBlock(group.pdfs));
     if (group.links) box.appendChild(linkBlock(group.links));
-    if (group.pdfs && !group.pdfs.length && !group.links) box.appendChild(pdfBlock([]));
+    if (!hasSubgroups && !(group.pdfs && group.pdfs.length) && !group.links) box.appendChild(pdfBlock([]));
 
     (group.subgroups || []).forEach(function (sg) {
       var sub = el('div', 'subgroup');
