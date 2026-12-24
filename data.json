@@ -3,77 +3,18 @@
   "headerLine": "ERA in chemistry",
   "footer": "this website was made by \"GHada elGHobashy\"",
   "home": {
-    "page": "index.html",
     "title": "ERA library",
     "subtitle": "مكتبة الكيمياء — ملفات وروابط"
   },
-  "sections": [
+  "pdfsExams": [
     {
-      "id": "pdfs",
-      "title": "PDFs",
-      "family": "pdfs",
-      "page": "pdfs.html",
-      "kind": "hub",
-      "children": [
-        {
-          "id": "pdfs-exams",
-          "title": "PDFs امتحانات",
-          "page": "pdfs-exams.html",
-          "kind": "pdfs",
-          "pdfs": [
-            {
-              "title": "ملف تجريبي",
-              "note": "ده ملف تجريبي بس، بيتأكد إن زرار العرض والتحميل شغالين",
-              "file": "pdfs/placeholder.pdf"
-            }
-          ]
-        },
-        {
-          "id": "pdfs-lessons",
-          "title": "PDFs حصص",
-          "page": "pdfs-lessons.html",
-          "kind": "hub",
-          "children": [
-            {
-              "id": "pdfs-lessons-solutions",
-              "title": "حل اسئلة",
-              "page": "pdfs-lessons-solutions.html",
-              "kind": "pdfs",
-              "pdfs": []
-            },
-            {
-              "id": "pdfs-lessons-explanations",
-              "title": "شرح",
-              "page": "pdfs-lessons-explanations.html",
-              "kind": "pdfs",
-              "pdfs": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "links",
-      "title": "LINKs",
-      "family": "links",
-      "page": "links.html",
-      "kind": "hub",
-      "children": [
-        {
-          "id": "links-exams",
-          "title": "حل امتحانات",
-          "page": "links-exams.html",
-          "kind": "links",
-          "links": []
-        },
-        {
-          "id": "links-drills",
-          "title": "حل تدريبات",
-          "page": "links-drills.html",
-          "kind": "links",
-          "links": []
-        }
-      ]
+      "title": "ملف تجريبي",
+      "note": "ده ملف تجريبي بس، بيتأكد إن زرار العرض والتحميل شغالين",
+      "file": "pdfs/placeholder.pdf"
     }
-  ]
+  ],
+  "pdfsLessonSolutions": [],
+  "pdfsLessonExplanations": [],
+  "linksExams": [],
+  "linksDrills": []
 }
