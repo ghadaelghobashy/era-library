@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-page="pdfs-exams.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFs امتحانات — ERA library</title>
+<meta name="description" content="ملفات امتحانات الكيمياء">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231F3D1A%27/%3E%3Cpath d=%27M22 18h22v7H30v6h12v7H30v6h14v7H22z%27 fill=%27%23C7FF2E%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1F3D1A">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('era-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="topline" id="topLine">ERA in chemistry</div>
+
+<header class="subhead">
+  <div class="subhead-inner">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="فتح قائمة الصفحات" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" id="brandName" href="index.html">ERA library</a>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="site"></main>
+
+<footer class="site-footer">
+  <p id="footerText">this web site made by "GHada elGHobashy"</p>
+</footer>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الصفحات" aria-hidden="false">
+  <div class="drawer-top">
+    <span class="drawer-title">الصفحات</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav"></nav>
+</aside>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
