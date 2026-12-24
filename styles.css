@@ -417,7 +417,7 @@ html[data-theme="dark"] .btn-download { color: #DDEECB; border-color: var(--pdf-
   text-align: center;
   background: var(--bg);
 }
-.site-footer p { margin: 0; font-size: 13px; color: var(--muted); }
+.site-footer p { margin: 0; font-size: 13px; color: var(--muted); direction: ltr; unicode-bidi: isolate; text-align: center; }
 
 /* ---------- drawer ---------- */
 .drawer-overlay {
