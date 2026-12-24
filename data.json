@@ -11,6 +11,11 @@
       "title": "ملف تجريبي",
       "note": "ده ملف تجريبي بس، بيتأكد إن زرار العرض والتحميل شغالين",
       "file": "pdfs/placeholder.pdf"
+    },
+    {
+      "title": "امتحان تجربة من الإدارة",
+      "note": "ملف تجريبي اتضاف من صفحة الإدارة",
+      "file": "pdfs/test-admin.pdf"
     }
   ],
   "pdfsLessonSolutions": [],
