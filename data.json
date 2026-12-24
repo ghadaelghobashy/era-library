@@ -2,33 +2,50 @@
   "siteName": "ERA library",
   "headerLine": "ERA in chemistry",
   "footer": "this web site made by \"GHada elGHobashy\"",
+  "home": {
+    "page": "index.html",
+    "title": "ERA library",
+    "subtitle": "مكتبة الكيمياء — ملفات وروابط"
+  },
   "sections": [
     {
       "id": "pdfs",
       "title": "PDFs",
       "family": "pdfs",
-      "groups": [
+      "page": "pdfs.html",
+      "kind": "hub",
+      "children": [
         {
+          "id": "pdfs-exams",
           "title": "PDFs امتحانات",
+          "page": "pdfs-exams.html",
+          "kind": "pdfs",
           "pdfs": [
             {
               "title": "ملف تجريبي",
               "note": "ده ملف تجريبي بس، بيتأكد إن زرار العرض والتحميل شغالين",
               "file": "pdfs/placeholder.pdf"
             }
-          ],
-          "subgroups": []
+          ]
         },
         {
+          "id": "pdfs-lessons",
           "title": "PDFs حصص",
-          "pdfs": [],
-          "subgroups": [
+          "page": "pdfs-lessons.html",
+          "kind": "hub",
+          "children": [
             {
+              "id": "pdfs-lessons-solutions",
               "title": "حل اسئلة",
+              "page": "pdfs-lessons-solutions.html",
+              "kind": "pdfs",
               "pdfs": []
             },
             {
+              "id": "pdfs-lessons-explanations",
               "title": "شرح",
+              "page": "pdfs-lessons-explanations.html",
+              "kind": "pdfs",
               "pdfs": []
             }
           ]
@@ -39,17 +56,21 @@
       "id": "links",
       "title": "LINKs",
       "family": "links",
-      "groups": [
+      "page": "links.html",
+      "kind": "hub",
+      "children": [
         {
+          "id": "links-exams",
           "title": "حل امتحانات",
-          "pdfs": [],
-          "subgroups": [],
+          "page": "links-exams.html",
+          "kind": "links",
           "links": []
         },
         {
+          "id": "links-drills",
           "title": "حل تدريبات",
-          "pdfs": [],
-          "subgroups": [],
+          "page": "links-drills.html",
+          "kind": "links",
           "links": []
         }
       ]
