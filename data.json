@@ -15,8 +15,19 @@
   ],
   "pdfsLessonSolutions": [],
   "pdfsLessonExplanations": [],
-  "linksExams": [],
+  "linksExams": [
+    {
+      "title": "حل شامل الباب الثانى",
+      "description": "المتدرج",
+      "url": "https://youtu.be/d8U4eHO2_Z4?si=g0mJyDTWbm6cHqk-"
+    }
+  ],
   "linksDrills": [
+    {
+      "title": "اختبار مؤقت",
+      "description": "لينك تجريبي للتأكد إن الحفظ شغال",
+      "url": "https://example.com/era-test"
+    },
     {
       "title": "كتاب التفوق",
       "description": "حل الاسئلة المقالي الدرس الثاني الباب الثالث",
