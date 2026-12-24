@@ -23,8 +23,14 @@
           "title": "PDFs حصص",
           "pdfs": [],
           "subgroups": [
-            { "title": "حل اسئلة", "pdfs": [] },
-            { "title": "شرح", "pdfs": [] }
+            {
+              "title": "حل اسئلة",
+              "pdfs": []
+            },
+            {
+              "title": "شرح",
+              "pdfs": []
+            }
           ]
         }
       ]
@@ -38,13 +44,25 @@
           "title": "حل امتحانات",
           "pdfs": [],
           "subgroups": [],
-          "links": []
+          "links": [
+            {
+              "title": "تجربة لينك",
+              "description": "سطر بيقول اللينك ده إيه بالظبط",
+              "url": "https://www.youtube.com/"
+            }
+          ]
         },
         {
           "title": "حل تدريبات",
           "pdfs": [],
           "subgroups": [],
-          "links": []
+          "links": [
+            {
+              "title": "تجربة لينك",
+              "description": "سطر بيقول اللينك ده إيه بالظبط",
+              "url": "https://www.youtube.com/"
+            }
+          ]
         }
       ]
     }
