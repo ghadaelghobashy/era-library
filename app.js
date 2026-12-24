@@ -69,6 +69,9 @@
     var isLinks = node.family === 'links' || node.kind === 'links';
     var n = isLinks ? countLinks(node) : countPdfs(node);
     if (!n) return 'فاضي';
+    if (n === 1) return isLinks ? 'رابط واحد' : 'ملف واحد';
+    if (n === 2) return isLinks ? 'رابطين' : 'ملفين';
+    if (n <= 10) return n + (isLinks ? ' روابط' : ' ملفات');
     return n + (isLinks ? ' رابط' : ' ملف');
   }
 
