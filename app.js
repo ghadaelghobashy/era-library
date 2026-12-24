@@ -3,6 +3,20 @@
 (function () {
   var THEME_KEY = 'era-theme';
 
+  /* page map: labels and navigation live here, content lives in data.json */
+  var PAGES = {
+    'index.html': { kind: 'home', title: 'ERA library', family: 'pdfs' },
+    'pdfs.html': { kind: 'hub', title: 'PDFs', family: 'pdfs', parent: null, children: ['pdfs-exams.html', 'pdfs-lessons.html'] },
+    'pdfs-exams.html': { kind: 'pdfs', title: 'PDFs امتحانات', family: 'pdfs', parent: 'pdfs.html', data: 'pdfsExams' },
+    'pdfs-lessons.html': { kind: 'hub', title: 'PDFs حصص', family: 'pdfs', parent: 'pdfs.html', children: ['pdfs-lessons-solutions.html', 'pdfs-lessons-explanations.html'] },
+    'pdfs-lessons-solutions.html': { kind: 'pdfs', title: 'حل اسئلة', family: 'pdfs', parent: 'pdfs-lessons.html', data: 'pdfsLessonSolutions' },
+    'pdfs-lessons-explanations.html': { kind: 'pdfs', title: 'شرح', family: 'pdfs', parent: 'pdfs-lessons.html', data: 'pdfsLessonExplanations' },
+    'links.html': { kind: 'hub', title: 'LINKs', family: 'links', parent: null, children: ['links-exams.html', 'links-drills.html'] },
+    'links-exams.html': { kind: 'links', title: 'حل امتحانات', family: 'links', parent: 'links.html', data: 'linksExams' },
+    'links-drills.html': { kind: 'links', title: 'حل تدريبات', family: 'links', parent: 'links.html', data: 'linksDrills' }
+  };
+  var SECTIONS = ['pdfs.html', 'links.html'];
+
   var ICON = {
     pdf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
     view: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
@@ -49,44 +63,41 @@
   }
 
   function fileName(path) {
-    var parts = String(path).split('/');
+    var parts = String(path || '').split('/');
     return parts[parts.length - 1] || 'file.pdf';
   }
 
-  function countPdfs(node) {
-    var n = (node.pdfs || []).length;
-    (node.children || []).forEach(function (c) { n += countPdfs(c); });
-    return n;
+  /* media may be written as /pdfs/x.pdf by the CMS: keep it relative */
+  function relative(path) {
+    return String(path || '').replace(/^\/+/, '');
   }
 
-  function countLinks(node) {
-    var n = (node.links || []).length;
-    (node.children || []).forEach(function (c) { n += countLinks(c); });
-    return n;
+  function items(pageKey, data) {
+    var p = PAGES[pageKey];
+    if (!p || !p.data) return [];
+    var list = data[p.data];
+    return Array.isArray(list) ? list : [];
   }
 
-  function countLabel(node) {
-    var isLinks = node.family === 'links' || node.kind === 'links';
-    var n = isLinks ? countLinks(node) : countPdfs(node);
+  function countFor(pageKey, data) {
+    var p = PAGES[pageKey];
+    if (!p) return 0;
+    if (p.data) return items(pageKey, data).length;
+    if (p.children) {
+      return p.children.reduce(function (n, child) { return n + countFor(child, data); }, 0);
+    }
+    return 0;
+  }
+
+  function countLabel(pageKey, data) {
+    var p = PAGES[pageKey] || {};
+    var isLinks = p.family === 'links';
+    var n = countFor(pageKey, data);
     if (!n) return 'فاضي';
     if (n === 1) return isLinks ? 'رابط واحد' : 'ملف واحد';
     if (n === 2) return isLinks ? 'رابطين' : 'ملفين';
     if (n <= 10) return n + (isLinks ? ' روابط' : ' ملفات');
     return n + (isLinks ? ' رابط' : ' ملف');
-  }
-
-  /* walk the tree: returns {node, parent, section} */
-  function findPage(sections, page) {
-    var found = null;
-    function walk(node, parent, section) {
-      if (found) return;
-      if (node.page === page) { found = { node: node, parent: parent, section: section }; return; }
-      (node.children || []).forEach(function (child) { walk(child, node, section); });
-    }
-    sections.forEach(function (section) {
-      walk(section, null, section);
-    });
-    return found;
   }
 
   /* ---------------- pieces ---------------- */
@@ -102,18 +113,19 @@
     top.appendChild(head);
     card.appendChild(top);
 
+    var href = relative(item.file);
     var actions = el('div', 'card-actions');
 
     var view = el('a', 'btn btn-view');
-    view.href = item.file;
+    view.href = href;
     view.target = '_blank';
     view.rel = 'noopener';
     view.setAttribute('aria-label', 'View — عرض');
     view.innerHTML = ICON.view + '<span>عرض</span>';
 
     var dl = el('a', 'btn btn-download');
-    dl.href = item.file;
-    dl.setAttribute('download', fileName(item.file));
+    dl.href = href;
+    dl.setAttribute('download', fileName(href));
     dl.setAttribute('aria-label', 'Download — تحميل');
     dl.innerHTML = ICON.download + '<span>تحميل</span>';
 
@@ -123,22 +135,22 @@
     return card;
   }
 
-  function pdfList(items) {
-    if (!items || !items.length) return el('p', 'empty', 'مفيش ملفات هنا لسه');
+  function pdfList(list) {
+    if (!list || !list.length) return el('p', 'empty', 'مفيش ملفات هنا لسه');
     var wrap = el('div', 'cards');
-    items.forEach(function (item) { wrap.appendChild(pdfCard(item)); });
+    list.forEach(function (item) { wrap.appendChild(pdfCard(item)); });
     return wrap;
   }
 
   function linkCard(item) {
     var a = el('a', 'link-card');
-    a.href = item.url;
+    a.href = item.url || '#';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     var icon = el('div', 'link-icon');
     icon.innerHTML = ICON.link;
     var body = el('div', 'link-body');
-    body.appendChild(el('div', 'link-title', item.title || item.url));
+    body.appendChild(el('div', 'link-title', item.title || item.url || ''));
     if (item.description) body.appendChild(el('p', 'link-desc', item.description));
     var open = el('div', 'link-open');
     open.innerHTML = ICON.open;
@@ -148,10 +160,10 @@
     return a;
   }
 
-  function linkList(items) {
-    if (!items || !items.length) return el('p', 'empty', 'مفيش روابط هنا لسه');
+  function linkList(list) {
+    if (!list || !list.length) return el('p', 'empty', 'مفيش روابط هنا لسه');
     var ul = el('ul', 'links');
-    items.forEach(function (item) {
+    list.forEach(function (item) {
       var li = el('li');
       li.appendChild(linkCard(item));
       ul.appendChild(li);
@@ -159,14 +171,15 @@
     return ul;
   }
 
-  function hubCard(child, section) {
+  function hubCard(childKey, data) {
+    var child = PAGES[childKey];
     var a = el('a', 'hub-card');
-    a.href = child.page;
+    a.href = childKey;
     var icon = el('div', 'hub-icon');
     icon.innerHTML = child.kind === 'links' ? ICON.link : (child.kind === 'hub' ? ICON.folder : ICON.pdf);
     var body = el('div', 'hub-body');
     body.appendChild(el('span', 'hub-title', child.title));
-    body.appendChild(el('span', 'hub-count', countLabel(child)));
+    body.appendChild(el('span', 'hub-count', countLabel(childKey, data)));
     var arrow = el('div', 'hub-arrow');
     arrow.innerHTML = ICON.arrow;
     a.appendChild(icon);
@@ -183,14 +196,15 @@
     main.appendChild(hero);
 
     var actions = el('div', 'home-actions');
-    (data.sections || []).forEach(function (section) {
+    SECTIONS.forEach(function (key) {
+      var section = PAGES[key];
       var a = el('a', 'home-btn home-' + section.family);
-      a.href = section.page;
+      a.href = key;
       var icon = el('div', 'hb-icon');
       icon.innerHTML = section.family === 'links' ? ICON.link : ICON.pdf;
       var body = el('div', 'hb-body');
       body.appendChild(el('span', 'hb-title', section.title));
-      body.appendChild(el('span', 'hb-count', countLabel(section)));
+      body.appendChild(el('span', 'hb-count', countLabel(key, data)));
       var arrow = el('div', 'hb-arrow');
       arrow.innerHTML = ICON.arrow;
       a.appendChild(icon);
@@ -201,45 +215,45 @@
     main.appendChild(actions);
   }
 
-  function renderNode(main, found) {
-    var node = found.node;
-    var section = found.section;
+  function renderNode(main, page, data) {
+    var node = PAGES[page];
+    var parent = node.parent ? PAGES[node.parent] : null;
 
     var crumbs = el('div', 'crumbs');
     var crumb = el('a', 'crumb');
-    crumb.href = found.parent ? (found.parent.page || 'index.html') : 'index.html';
-    crumb.innerHTML = ICON.arrow + '<span>' + (found.parent ? (found.parent.title || 'رجوع') : 'الرئيسية') + '</span>';
+    crumb.href = node.parent || 'index.html';
+    crumb.innerHTML = ICON.arrow + '<span>' + (parent ? parent.title : 'الرئيسية') + '</span>';
     crumbs.appendChild(crumb);
     main.appendChild(crumbs);
 
     var head = el('div', 'page-head');
     head.appendChild(el('h1', 'page-title', node.title));
-    if (node.kind !== 'hub') head.appendChild(el('p', 'page-sub', countLabel(node)));
+    if (node.kind !== 'hub') head.appendChild(el('p', 'page-sub', countLabel(page, data)));
     main.appendChild(head);
 
     if (node.kind === 'hub') {
       var hub = el('div', 'hub');
-      (node.children || []).forEach(function (child) { hub.appendChild(hubCard(child, section)); });
+      (node.children || []).forEach(function (child) { hub.appendChild(hubCard(child, data)); });
       if (!hub.children.length) hub.appendChild(el('p', 'empty', 'مفيش صفحات هنا لسه'));
       main.appendChild(hub);
       return;
     }
 
     if (node.kind === 'links') {
-      main.appendChild(linkList(node.links));
+      main.appendChild(linkList(items(page, data)));
       return;
     }
 
-    main.appendChild(pdfList(node.pdfs));
+    main.appendChild(pdfList(items(page, data)));
   }
 
   /* ---------------- drawer ---------------- */
-  function buildDrawer(data, activePage) {
+  function buildDrawer(activePage) {
     var nav = document.getElementById('drawerNav');
     if (!nav) return;
     nav.textContent = '';
 
-    function link(label, page, dotClass) {
+    function entry(label, page, dotClass) {
       var li = el('li');
       var a = el('a', 'drawer-link');
       a.href = page;
@@ -247,28 +261,28 @@
         a.className += ' active';
         a.setAttribute('aria-current', 'page');
       }
-      var dot = el('span', 'drawer-dot' + (dotClass ? ' ' + dotClass : ''));
-      a.appendChild(dot);
+      a.appendChild(el('span', 'drawer-dot' + (dotClass ? ' ' + dotClass : '')));
       a.appendChild(el('span', null, label));
       li.appendChild(a);
       return li;
     }
 
-    function walk(node, ul, dotClass) {
-      var li = link(node.title, node.page, dotClass);
+    function branch(page, ul, dotClass) {
+      var node = PAGES[page];
+      var li = entry(node.title, page, dotClass);
       ul.appendChild(li);
       if (node.children && node.children.length) {
         var sub = el('ul', 'drawer-list');
-        node.children.forEach(function (child) { walk(child, sub, dotClass); });
+        node.children.forEach(function (child) { branch(child, sub, dotClass); });
         li.appendChild(sub);
       }
     }
 
     var root = el('ul', 'drawer-list');
-    root.appendChild(link('الرئيسية', 'index.html'));
-    (data.sections || []).forEach(function (section) {
+    root.appendChild(entry('الرئيسية', 'index.html'));
+    SECTIONS.forEach(function (key) {
       root.appendChild(el('li', 'drawer-sep'));
-      walk(section, root, section.family === 'links' ? 'links' : null);
+      branch(key, root, PAGES[key].family === 'links' ? 'links' : null);
     });
     nav.appendChild(root);
   }
@@ -310,6 +324,7 @@
   function render(data) {
     var main = document.getElementById('site');
     var page = document.documentElement.getAttribute('data-page') || 'index.html';
+    var node = PAGES[page];
 
     var brand = document.getElementById('brandName');
     if (brand) brand.textContent = data.siteName || 'ERA library';
@@ -320,26 +335,23 @@
     var footer = document.getElementById('footerText');
     if (footer) footer.textContent = data.footer || '';
 
-    if (page === 'index.html') {
-      renderHome(main, data);
-      buildDrawer(data, page);
-      document.title = ((data.home && data.home.title) || data.siteName || 'ERA library') + ' — مكتبة الكيمياء';
-      return;
-    }
-
-    var found = findPage(data.sections || [], page);
-    if (!found) {
+    if (!node) {
       main.appendChild(el('p', 'empty', 'مفيش صفحة بالاسم ده'));
-      buildDrawer(data, page);
+      buildDrawer(page);
       return;
     }
 
-    if (found.section) main.className = 'section-' + found.section.family;
+    main.className = 'section-' + node.family;
 
-    renderNode(main, found);
+    if (node.kind === 'home') {
+      renderHome(main, data);
+      document.title = ((data.home && data.home.title) || data.siteName || 'ERA library') + ' — مكتبة الكيمياء';
+    } else {
+      renderNode(main, page, data);
+      document.title = node.title + ' — ' + (data.siteName || 'ERA library');
+    }
 
-    buildDrawer(data, page);
-    document.title = found.node.title + ' — ' + (data.siteName || 'ERA library');
+    buildDrawer(page);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
