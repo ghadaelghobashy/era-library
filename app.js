@@ -202,14 +202,12 @@
     var node = found.node;
     var section = found.section;
 
-    if (found.parent) {
-      var crumbs = el('div', 'crumbs');
-      var crumb = el('a', 'crumb');
-      crumb.href = found.parent.page || 'index.html';
-      crumb.innerHTML = ICON.arrow + '<span>' + (found.parent.title || 'رجوع') + '</span>';
-      crumbs.appendChild(crumb);
-      main.appendChild(crumbs);
-    }
+    var crumbs = el('div', 'crumbs');
+    var crumb = el('a', 'crumb');
+    crumb.href = found.parent ? (found.parent.page || 'index.html') : 'index.html';
+    crumb.innerHTML = ICON.arrow + '<span>' + (found.parent ? (found.parent.title || 'رجوع') : 'الرئيسية') + '</span>';
+    crumbs.appendChild(crumb);
+    main.appendChild(crumbs);
 
     var head = el('div', 'page-head');
     head.appendChild(el('h1', 'page-title', node.title));
