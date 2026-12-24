@@ -1,0 +1,122 @@
+# ERA library — إعداد محرر المحتوى (Pages CMS)
+media:
+  input: pdfs
+  output: pdfs
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: library
+    label: محتوى المكتبة
+    type: file
+    path: data.json
+    fields:
+      - name: pdfsExams
+        label: PDFs امتحانات
+        description: ملفات امتحانات الكيمياء
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+          - name: note
+            label: الوصف
+            type: text
+          - name: file
+            label: ملف الـ PDF
+            type: file
+            required: true
+
+      - name: pdfsLessonSolutions
+        label: PDFs حصص — حل اسئلة
+        description: ملفات حل الأسئلة
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+          - name: note
+            label: الوصف
+            type: text
+          - name: file
+            label: ملف الـ PDF
+            type: file
+            required: true
+
+      - name: pdfsLessonExplanations
+        label: PDFs حصص — شرح
+        description: ملفات الشرح
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+          - name: note
+            label: الوصف
+            type: text
+          - name: file
+            label: ملف الـ PDF
+            type: file
+            required: true
+
+      - name: linksExams
+        label: LINKs — حل امتحانات
+        description: روابط فيديوهات حل الامتحانات
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+          - name: description
+            label: وصف اللينك
+            type: string
+            required: true
+          - name: url
+            label: اللينك
+            type: string
+            required: true
+            pattern:
+              regex: "^https?://"
+              message: لازم اللينك يبدأ بـ https://
+
+      - name: linksDrills
+        label: LINKs — حل تدريبات
+        description: روابط فيديوهات حل التدريبات
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+          - name: description
+            label: وصف اللينك
+            type: string
+            required: true
+          - name: url
+            label: اللينك
+            type: string
+            required: true
+            pattern:
+              regex: "^https?://"
+              message: لازم اللينك يبدأ بـ https://
