@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERA library — مكتبة الكيمياء</title>
+<meta name="description" content="ERA library — مكتبة ملفات وروابط الكيمياء">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('era-theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<div class="topline">ERA in chemistry</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="site-name">ERA library</h1>
+      <p class="site-sub">مكتبة الكيمياء — ملفات وروابط</p>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+    </button>
+  </div>
+  <nav class="jump" aria-label="أقسام الموقع">
+    <a class="jump-link jump-pdfs" href="#pdfs">PDFs</a>
+    <a class="jump-link jump-links" href="#links">LINKs</a>
+  </nav>
+</header>
+
+<main id="site"></main>
+
+<footer class="site-footer">
+  <p id="footerText"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
