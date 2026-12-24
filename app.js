@@ -357,7 +357,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     initDrawer();
-    fetch('data.json', { cache: 'no-cache' })
+    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('data.json ' + r.status);
         return r.json();
