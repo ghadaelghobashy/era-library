@@ -1,0 +1,52 @@
+{
+  "siteName": "ERA library",
+  "headerLine": "ERA in chemistry",
+  "footer": "this web site made by \"GHada elGHobashy\"",
+  "sections": [
+    {
+      "id": "pdfs",
+      "title": "PDFs",
+      "family": "pdfs",
+      "groups": [
+        {
+          "title": "PDFs امتحانات",
+          "pdfs": [
+            {
+              "title": "ملف تجريبي",
+              "note": "ده ملف تجريبي بس، بيتأكد إن زرار العرض والتحميل شغالين",
+              "file": "pdfs/placeholder.pdf"
+            }
+          ],
+          "subgroups": []
+        },
+        {
+          "title": "PDFs حصص",
+          "pdfs": [],
+          "subgroups": [
+            { "title": "حل اسئلة", "pdfs": [] },
+            { "title": "شرح", "pdfs": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "LINKs",
+      "family": "links",
+      "groups": [
+        {
+          "title": "حل امتحانات",
+          "pdfs": [],
+          "subgroups": [],
+          "links": []
+        },
+        {
+          "title": "حل تدريبات",
+          "pdfs": [],
+          "subgroups": [],
+          "links": []
+        }
+      ]
+    }
+  ]
+}
