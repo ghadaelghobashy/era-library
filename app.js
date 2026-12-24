@@ -6,6 +6,8 @@
   /* ---------- theme ---------- */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#1F3D1A');
     var btn = document.getElementById('themeToggle');
     if (btn) {
       btn.setAttribute('aria-label', theme === 'dark' ? 'تبديل الوضع النهاري' : 'تبديل الوضع الليلي');
