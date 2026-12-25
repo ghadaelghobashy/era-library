@@ -12,14 +12,14 @@ content:
   operations: false
   fields:
   - name: exams
-    label: ملفات الامتحانات
+    label: سبت 10 | ملفات الامتحانات
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 10
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -41,14 +41,14 @@ content:
           extensions:
           - pdf
   - name: solutions
-    label: 'ملفات الحصص: حل أسئلة'
+    label: 'سبت 10 | ملفات الحصص: حل أسئلة'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 10
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -70,14 +70,14 @@ content:
           extensions:
           - pdf
   - name: explanations
-    label: 'ملفات الحصص: شرح'
+    label: 'سبت 10 | ملفات الحصص: شرح'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 10
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -105,14 +105,14 @@ content:
   operations: false
   fields:
   - name: exams
-    label: ملفات الامتحانات
+    label: سبت 12 | ملفات الامتحانات
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -134,14 +134,14 @@ content:
           extensions:
           - pdf
   - name: solutions
-    label: 'ملفات الحصص: حل أسئلة'
+    label: 'سبت 12 | ملفات الحصص: حل أسئلة'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -163,14 +163,14 @@ content:
           extensions:
           - pdf
   - name: explanations
-    label: 'ملفات الحصص: شرح'
+    label: 'سبت 12 | ملفات الحصص: شرح'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة سبت و اتنين و اربع 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -198,14 +198,14 @@ content:
   operations: false
   fields:
   - name: exams
-    label: ملفات الامتحانات
+    label: أحد 12 | ملفات الامتحانات
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -227,14 +227,14 @@ content:
           extensions:
           - pdf
   - name: solutions
-    label: 'ملفات الحصص: حل أسئلة'
+    label: 'أحد 12 | ملفات الحصص: حل أسئلة'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -256,14 +256,14 @@ content:
           extensions:
           - pdf
   - name: explanations
-    label: 'ملفات الحصص: شرح'
+    label: 'أحد 12 | ملفات الحصص: شرح'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 12
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -291,14 +291,14 @@ content:
   operations: false
   fields:
   - name: exams
-    label: ملفات الامتحانات
+    label: أحد 2 | ملفات الامتحانات
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 2
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -320,14 +320,14 @@ content:
           extensions:
           - pdf
   - name: solutions
-    label: 'ملفات الحصص: حل أسئلة'
+    label: 'أحد 2 | ملفات الحصص: حل أسئلة'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 2
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -349,14 +349,14 @@ content:
           extensions:
           - pdf
   - name: explanations
-    label: 'ملفات الحصص: شرح'
+    label: 'أحد 2 | ملفات الحصص: شرح'
     type: object
     collapsible:
       collapsed: true
     fields:
     - name: items
       label: ملفات مجموعة احد و ثلاثاء و خميس 2
-      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      description: للإضافة، اضغط Add item وافتح السطر الجديد. للترتيب، اسحب من النقط جنب الملف واضغط Save.
       type: object
       list:
         collapsible:
@@ -396,7 +396,7 @@ content:
       type: select
       required: true
       options:
-        placeholder: اختاري القسم
+        placeholder: اختار القسم
         values:
         - حل امتحانات
         - حل تدريبات
