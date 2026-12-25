@@ -13,11 +13,12 @@ content:
   fields:
   - name: items
     label: ملفات مجموعة سبت و اتنين و اربع 10
+    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{category}: {title} | مجموعة سبت و اتنين و اربع 10'
+        summary: 'سبت 10 | {category} · {title}'
     fields:
     - name: category
       label: القسم
@@ -51,11 +52,12 @@ content:
   fields:
   - name: items
     label: ملفات مجموعة سبت و اتنين و اربع 12
+    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{category}: {title} | مجموعة سبت و اتنين و اربع 12'
+        summary: 'سبت 12 | {category} · {title}'
     fields:
     - name: category
       label: القسم
@@ -89,11 +91,12 @@ content:
   fields:
   - name: items
     label: ملفات مجموعة احد و ثلاثاء و خميس 12
+    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{category}: {title} | مجموعة احد و ثلاثاء و خميس 12'
+        summary: 'أحد 12 | {category} · {title}'
     fields:
     - name: category
       label: القسم
@@ -127,11 +130,12 @@ content:
   fields:
   - name: items
     label: ملفات مجموعة احد و ثلاثاء و خميس 2
+    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: '{category}: {title} | مجموعة احد و ثلاثاء و خميس 2'
+        summary: 'أحد 2 | {category} · {title}'
     fields:
     - name: category
       label: القسم
