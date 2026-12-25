@@ -1,304 +1,218 @@
-# ERA library — إعداد محرر المحتوى (Pages CMS)
-# المسار: اختار المجموعة → اختار القسم → ضيف الملف أو اللينك
 media:
   input: pdfs
   output: pdfs
-
 settings:
   content:
     merge: true
-
 content:
-  - name: groups
-    label: المجموعات
-    type: group
-    items:
-      - name: group-sat-10
-        label: مجموعة سبت و اتنين و اربع 10
-        type: group
-        items:
-          - name: sat-10-exams
-            label: PDFs امتحانات
-            type: file
-            path: data/groups/sat-10/exams.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: sat-10-solutions
-            label: PDFs حصص — حل اسئلة
-            type: file
-            path: data/groups/sat-10/solutions.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: sat-10-explanations
-            label: PDFs حصص — شرح
-            type: file
-            path: data/groups/sat-10/explanations.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-      - name: group-sat-12
-        label: مجموعة سبت و اتنين و اربع 12
-        type: group
-        items:
-          - name: sat-12-exams
-            label: PDFs امتحانات
-            type: file
-            path: data/groups/sat-12/exams.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: sat-12-solutions
-            label: PDFs حصص — حل اسئلة
-            type: file
-            path: data/groups/sat-12/solutions.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: sat-12-explanations
-            label: PDFs حصص — شرح
-            type: file
-            path: data/groups/sat-12/explanations.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-      - name: group-ahad-12
-        label: مجموعة احد و ثلاثاء و خميس 12
-        type: group
-        items:
-          - name: ahad-12-exams
-            label: PDFs امتحانات
-            type: file
-            path: data/groups/ahad-12/exams.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: ahad-12-solutions
-            label: PDFs حصص — حل اسئلة
-            type: file
-            path: data/groups/ahad-12/solutions.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: ahad-12-explanations
-            label: PDFs حصص — شرح
-            type: file
-            path: data/groups/ahad-12/explanations.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-      - name: group-ahad-2
-        label: مجموعة احد و ثلاثاء و خميس 2
-        type: group
-        items:
-          - name: ahad-2-exams
-            label: PDFs امتحانات
-            type: file
-            path: data/groups/ahad-2/exams.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: ahad-2-solutions
-            label: PDFs حصص — حل اسئلة
-            type: file
-            path: data/groups/ahad-2/solutions.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-          - name: ahad-2-explanations
-            label: PDFs حصص — شرح
-            type: file
-            path: data/groups/ahad-2/explanations.json
-            list: true
-            fields:
-              - name: title
-                label: العنوان
-                type: string
-                required: true
-              - name: note
-                label: الوصف (اختياري)
-                type: text
-              - name: file
-                label: ملف الـ PDF
-                type: file
-                required: true
-
-  - name: links
-    label: اللينكات (بتظهر في كل المجموعات)
-    type: group
-    items:
-      - name: links-exams
-        label: حل امتحانات
-        type: file
-        path: data/links/exams.json
-        list: true
-        fields:
-          - name: title
-            label: العنوان
-            type: string
-            required: true
-          - name: description
-            label: وصف اللينك
-            type: string
-            required: true
-          - name: url
-            label: اللينك
-            type: string
-            required: true
-            pattern:
-              regex: "^https?://"
-              message: لازم اللينك يبدأ بـ https://
-      - name: links-drills
-        label: حل تدريبات
-        type: file
-        path: data/links/drills.json
-        list: true
-        fields:
-          - name: title
-            label: العنوان
-            type: string
-            required: true
-          - name: description
-            label: وصف اللينك
-            type: string
-            required: true
-          - name: url
-            label: اللينك
-            type: string
-            required: true
-            pattern:
-              regex: "^https?://"
-              message: لازم اللينك يبدأ بـ https://
-
-  - name: group-names
-    label: أسماء المجموعات
-    type: file
-    path: data/groups.json
+- name: era-pdfs-sat-10
+  label: مجموعة سبت و اتنين و اربع 10
+  type: file
+  path: era-pdfs-sat-10.json
+  operations: false
+  fields:
+  - name: items
+    label: ملفات مجموعة سبت و اتنين و اربع 10
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{category}: {title} | مجموعة سبت و اتنين و اربع 10'
     fields:
-      - name: sat-10
-        label: مجموعة سبت و اتنين و اربع 10
-        type: string
-        required: true
-      - name: sat-12
-        label: مجموعة سبت و اتنين و اربع 12
-        type: string
-        required: true
-      - name: ahad-12
-        label: مجموعة احد و ثلاثاء و خميس 12
-        type: string
-        required: true
-      - name: ahad-2
-        label: مجموعة احد و ثلاثاء و خميس 2
-        type: string
-        required: true
+    - name: category
+      label: القسم
+      type: select
+      required: true
+      options:
+        placeholder: اختاري القسم
+        values:
+        - امتحانات
+        - حل أسئلة
+        - شرح
+    - name: title
+      label: العنوان
+      type: string
+      required: true
+    - name: note
+      label: الوصف (اختياري)
+      type: text
+    - name: file
+      label: ملف الـ PDF
+      type: file
+      required: true
+      options:
+        extensions:
+        - pdf
+- name: era-pdfs-sat-12
+  label: مجموعة سبت و اتنين و اربع 12
+  type: file
+  path: era-pdfs-sat-12.json
+  operations: false
+  fields:
+  - name: items
+    label: ملفات مجموعة سبت و اتنين و اربع 12
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{category}: {title} | مجموعة سبت و اتنين و اربع 12'
+    fields:
+    - name: category
+      label: القسم
+      type: select
+      required: true
+      options:
+        placeholder: اختاري القسم
+        values:
+        - امتحانات
+        - حل أسئلة
+        - شرح
+    - name: title
+      label: العنوان
+      type: string
+      required: true
+    - name: note
+      label: الوصف (اختياري)
+      type: text
+    - name: file
+      label: ملف الـ PDF
+      type: file
+      required: true
+      options:
+        extensions:
+        - pdf
+- name: era-pdfs-ahad-12
+  label: مجموعة احد و ثلاثاء و خميس 12
+  type: file
+  path: era-pdfs-ahad-12.json
+  operations: false
+  fields:
+  - name: items
+    label: ملفات مجموعة احد و ثلاثاء و خميس 12
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{category}: {title} | مجموعة احد و ثلاثاء و خميس 12'
+    fields:
+    - name: category
+      label: القسم
+      type: select
+      required: true
+      options:
+        placeholder: اختاري القسم
+        values:
+        - امتحانات
+        - حل أسئلة
+        - شرح
+    - name: title
+      label: العنوان
+      type: string
+      required: true
+    - name: note
+      label: الوصف (اختياري)
+      type: text
+    - name: file
+      label: ملف الـ PDF
+      type: file
+      required: true
+      options:
+        extensions:
+        - pdf
+- name: era-pdfs-ahad-2
+  label: مجموعة احد و ثلاثاء و خميس 2
+  type: file
+  path: era-pdfs-ahad-2.json
+  operations: false
+  fields:
+  - name: items
+    label: ملفات مجموعة احد و ثلاثاء و خميس 2
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{category}: {title} | مجموعة احد و ثلاثاء و خميس 2'
+    fields:
+    - name: category
+      label: القسم
+      type: select
+      required: true
+      options:
+        placeholder: اختاري القسم
+        values:
+        - امتحانات
+        - حل أسئلة
+        - شرح
+    - name: title
+      label: العنوان
+      type: string
+      required: true
+    - name: note
+      label: الوصف (اختياري)
+      type: text
+    - name: file
+      label: ملف الـ PDF
+      type: file
+      required: true
+      options:
+        extensions:
+        - pdf
+- name: era-shared-links
+  label: لينكات كل المجموعات
+  type: file
+  path: era-shared-links.json
+  operations: false
+  fields:
+  - name: items
+    label: اللينكات بتظهر في كل المجموعات
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{category}: {title} | لينكات كل المجموعات'
+    fields:
+    - name: category
+      label: القسم
+      type: select
+      required: true
+      options:
+        placeholder: اختاري القسم
+        values:
+        - حل امتحانات
+        - حل تدريبات
+    - name: title
+      label: العنوان
+      type: string
+      required: true
+    - name: description
+      label: وصف اللينك
+      type: string
+      required: true
+    - name: url
+      label: اللينك
+      type: string
+      required: true
+      pattern:
+        regex: ^https?://
+        message: لازم اللينك يبدأ بـ https://
+- name: group-names
+  label: أسماء المجموعات
+  type: file
+  path: data/groups.json
+  fields:
+  - name: sat-10
+    label: مجموعة سبت و اتنين و اربع 10
+    type: string
+    required: true
+  - name: sat-12
+    label: مجموعة سبت و اتنين و اربع 12
+    type: string
+    required: true
+  - name: ahad-12
+    label: مجموعة احد و ثلاثاء و خميس 12
+    type: string
+    required: true
+  - name: ahad-2
+    label: مجموعة احد و ثلاثاء و خميس 2
+    type: string
+    required: true

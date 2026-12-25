@@ -1,6 +1,6 @@
 /* ERA library — multi-page renderer with student groups
    Groups: pick a group on index.html, everything after carries ?g=<groupId>.
-   PDFs live per group (data/groups/<id>/...), links are shared (data/links/...). */
+   PDFs are stored per group; shared links are stored in one list. */
 
 (function () {
   var THEME_KEY = 'era-theme';
@@ -109,14 +109,9 @@
   function loadAll() {
     var tasks = {
       names: getJSON('data/groups.json', null),
-      linksExams: getJSON('data/links/exams.json', []),
-      linksDrills: getJSON('data/links/drills.json', [])
+      shared: getJSON('era-shared-links.json', null)
     };
-    if (GID) {
-      tasks.exams = getJSON('data/groups/' + GID + '/exams.json', []);
-      tasks.solutions = getJSON('data/groups/' + GID + '/solutions.json', []);
-      tasks.explanations = getJSON('data/groups/' + GID + '/explanations.json', []);
-    }
+    if (GID) tasks.group = getJSON('era-pdfs-' + GID + '.json', null);
     var keys = Object.keys(tasks);
     return Promise.all(keys.map(function (k) { return tasks[k]; })).then(function (vals) {
       var out = {};
@@ -126,9 +121,14 @@
           if (typeof out.names[id] === 'string' && out.names[id].trim()) GROUP_NAMES[id] = out.names[id];
         });
       }
-      ['exams', 'solutions', 'explanations', 'linksExams', 'linksDrills'].forEach(function (k) {
-        if (!Array.isArray(out[k])) out[k] = [];
+      var pdfCategories = {"exams": "امتحانات", "solutions": "حل أسئلة", "explanations": "شرح"};
+      var groupItems = out.group && Array.isArray(out.group.items) ? out.group.items : [];
+      var sharedItems = out.shared && Array.isArray(out.shared.items) ? out.shared.items : [];
+      Object.keys(pdfCategories).forEach(function (key) {
+        out[key] = groupItems.filter(function (item) { return item && item.category === pdfCategories[key]; });
       });
+      out.linksExams = sharedItems.filter(function (item) { return item && item.category === 'حل امتحانات'; });
+      out.linksDrills = sharedItems.filter(function (item) { return item && item.category === 'حل تدريبات'; });
       return out;
     });
   }

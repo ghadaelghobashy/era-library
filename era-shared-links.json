@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "category": "حل امتحانات",
+      "title": "حل شامل الباب الثانى",
+      "description": "المتدرج",
+      "url": "https://youtu.be/d8U4eHO2_Z4?si=g0mJyDTWbm6cHqk-"
+    },
+    {
+      "category": "حل امتحانات",
+      "title": "حل شامل الباب الثاني",
+      "description": "مستويات عليا",
+      "url": "https://youtu.be/6qMTgcMDYvo?si=uhGusmxmIxAvKIwA"
+    },
+    {
+      "category": "حل تدريبات",
+      "title": "TEST",
+      "description": "لينك تجريبي للتأكد إن الحفظ شغال",
+      "url": "https://example.com/era-test"
+    },
+    {
+      "category": "حل تدريبات",
+      "title": "كتاب التفوق",
+      "description": "حل الاسئلة المقالي الباب 3 الدرس 3",
+      "url": "https://youtu.be/SiGr2LA0mUk?si=bOMewjC8owHk5sZy"
+    }
+  ]
+}
