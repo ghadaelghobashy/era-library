@@ -8,159 +8,375 @@ content:
 - name: era-pdfs-sat-10
   label: مجموعة سبت و اتنين و اربع 10
   type: file
-  path: era-pdfs-sat-10.json
+  path: era-sections-sat-10.json
   operations: false
   fields:
-  - name: items
-    label: ملفات مجموعة سبت و اتنين و اربع 10
-    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
+  - name: exams
+    label: ملفات الامتحانات
     type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: 'سبت 10 | {category} · {title}'
+    collapsible:
+      collapsed: true
     fields:
-    - name: category
-      label: القسم
-      type: select
-      required: true
-      options:
-        placeholder: اختاري القسم
-        values:
-        - امتحانات
-        - حل أسئلة
-        - شرح
-    - name: title
-      label: العنوان
-      type: string
-      required: true
-    - name: note
-      label: الوصف (اختياري)
-      type: text
-    - name: file
-      label: ملف الـ PDF
-      type: file
-      required: true
-      options:
-        extensions:
-        - pdf
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 10
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 10 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: solutions
+    label: 'ملفات الحصص: حل أسئلة'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 10
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 10 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: explanations
+    label: 'ملفات الحصص: شرح'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 10
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 10 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
 - name: era-pdfs-sat-12
   label: مجموعة سبت و اتنين و اربع 12
   type: file
-  path: era-pdfs-sat-12.json
+  path: era-sections-sat-12.json
   operations: false
   fields:
-  - name: items
-    label: ملفات مجموعة سبت و اتنين و اربع 12
-    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
+  - name: exams
+    label: ملفات الامتحانات
     type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: 'سبت 12 | {category} · {title}'
+    collapsible:
+      collapsed: true
     fields:
-    - name: category
-      label: القسم
-      type: select
-      required: true
-      options:
-        placeholder: اختاري القسم
-        values:
-        - امتحانات
-        - حل أسئلة
-        - شرح
-    - name: title
-      label: العنوان
-      type: string
-      required: true
-    - name: note
-      label: الوصف (اختياري)
-      type: text
-    - name: file
-      label: ملف الـ PDF
-      type: file
-      required: true
-      options:
-        extensions:
-        - pdf
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: solutions
+    label: 'ملفات الحصص: حل أسئلة'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: explanations
+    label: 'ملفات الحصص: شرح'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة سبت و اتنين و اربع 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: سبت 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
 - name: era-pdfs-ahad-12
   label: مجموعة احد و ثلاثاء و خميس 12
   type: file
-  path: era-pdfs-ahad-12.json
+  path: era-sections-ahad-12.json
   operations: false
   fields:
-  - name: items
-    label: ملفات مجموعة احد و ثلاثاء و خميس 12
-    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
+  - name: exams
+    label: ملفات الامتحانات
     type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: 'أحد 12 | {category} · {title}'
+    collapsible:
+      collapsed: true
     fields:
-    - name: category
-      label: القسم
-      type: select
-      required: true
-      options:
-        placeholder: اختاري القسم
-        values:
-        - امتحانات
-        - حل أسئلة
-        - شرح
-    - name: title
-      label: العنوان
-      type: string
-      required: true
-    - name: note
-      label: الوصف (اختياري)
-      type: text
-    - name: file
-      label: ملف الـ PDF
-      type: file
-      required: true
-      options:
-        extensions:
-        - pdf
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: solutions
+    label: 'ملفات الحصص: حل أسئلة'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: explanations
+    label: 'ملفات الحصص: شرح'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 12
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 12 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
 - name: era-pdfs-ahad-2
   label: مجموعة احد و ثلاثاء و خميس 2
   type: file
-  path: era-pdfs-ahad-2.json
+  path: era-sections-ahad-2.json
   operations: false
   fields:
-  - name: items
-    label: ملفات مجموعة احد و ثلاثاء و خميس 2
-    description: للإضافة، اضغطي Add item وافتحي السطر الجديد.
+  - name: exams
+    label: ملفات الامتحانات
     type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: 'أحد 2 | {category} · {title}'
+    collapsible:
+      collapsed: true
     fields:
-    - name: category
-      label: القسم
-      type: select
-      required: true
-      options:
-        placeholder: اختاري القسم
-        values:
-        - امتحانات
-        - حل أسئلة
-        - شرح
-    - name: title
-      label: العنوان
-      type: string
-      required: true
-    - name: note
-      label: الوصف (اختياري)
-      type: text
-    - name: file
-      label: ملف الـ PDF
-      type: file
-      required: true
-      options:
-        extensions:
-        - pdf
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 2
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 2 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: solutions
+    label: 'ملفات الحصص: حل أسئلة'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 2
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 2 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
+  - name: explanations
+    label: 'ملفات الحصص: شرح'
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: items
+      label: ملفات مجموعة احد و ثلاثاء و خميس 2
+      description: للإضافة في القسم ده، اضغطي Add item وافتحي السطر الجديد.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: أحد 2 | {title}
+      fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: note
+        label: الوصف (اختياري)
+        type: text
+      - name: file
+        label: ملف الـ PDF
+        type: file
+        required: true
+        options:
+          extensions:
+          - pdf
 - name: era-shared-links
   label: لينكات كل المجموعات
   type: file

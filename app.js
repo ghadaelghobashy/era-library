@@ -111,7 +111,7 @@
       names: getJSON('data/groups.json', null),
       shared: getJSON('era-shared-links.json', null)
     };
-    if (GID) tasks.group = getJSON('era-pdfs-' + GID + '.json', null);
+    if (GID) tasks.group = getJSON('era-sections-' + GID + '.json', null);
     var keys = Object.keys(tasks);
     return Promise.all(keys.map(function (k) { return tasks[k]; })).then(function (vals) {
       var out = {};
@@ -121,11 +121,10 @@
           if (typeof out.names[id] === 'string' && out.names[id].trim()) GROUP_NAMES[id] = out.names[id];
         });
       }
-      var pdfCategories = {"exams": "امتحانات", "solutions": "حل أسئلة", "explanations": "شرح"};
-      var groupItems = out.group && Array.isArray(out.group.items) ? out.group.items : [];
       var sharedItems = out.shared && Array.isArray(out.shared.items) ? out.shared.items : [];
-      Object.keys(pdfCategories).forEach(function (key) {
-        out[key] = groupItems.filter(function (item) { return item && item.category === pdfCategories[key]; });
+      ['exams', 'solutions', 'explanations'].forEach(function (key) {
+        var section = out.group && out.group[key];
+        out[key] = section && Array.isArray(section.items) ? section.items : [];
       });
       out.linksExams = sharedItems.filter(function (item) { return item && item.category === 'حل امتحانات'; });
       out.linksDrills = sharedItems.filter(function (item) { return item && item.category === 'حل تدريبات'; });
