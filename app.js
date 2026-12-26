@@ -1,6 +1,7 @@
 /* ERA library — multi-page renderer with student groups
    Groups: pick a group on index.html, everything after carries ?g=<groupId>.
-   PDFs are stored per group; shared links are stored in one list. */
+   Lesson PDFs are stored per group; exam PDFs and the links are stored once
+   and shared by every group. */
 
 (function () {
   var THEME_KEY = 'era-theme';
@@ -106,10 +107,15 @@
       .catch(function () { return fallback; });
   }
 
+  function items(section) {
+    return section && Array.isArray(section.items) ? section.items : [];
+  }
+
   function loadAll() {
     var tasks = {
       names: getJSON('data/groups.json', null),
-      shared: getJSON('era-shared-links.json', null)
+      shared: getJSON('era-shared-links.json', null),
+      sharedExams: getJSON('era-shared-exams.json', null)
     };
     if (GID) tasks.group = getJSON('era-sections-' + GID + '.json', null);
     var keys = Object.keys(tasks);
@@ -122,9 +128,11 @@
         });
       }
       var sharedItems = out.shared && Array.isArray(out.shared.items) ? out.shared.items : [];
-      ['exams', 'solutions', 'explanations'].forEach(function (key) {
-        var section = out.group && out.group[key];
-        out[key] = section && Array.isArray(section.items) ? section.items : [];
+      /* exam PDFs are entered once and shown in every group; only lesson files stay per group */
+      var sharedExams = out.sharedExams && Array.isArray(out.sharedExams.items) ? out.sharedExams.items : null;
+      out.exams = sharedExams !== null ? sharedExams : items(out.group && out.group.exams);
+      ['solutions', 'explanations'].forEach(function (key) {
+        out[key] = items(out.group && out.group[key]);
       });
       out.linksExams = sharedItems.filter(function (item) { return item && item.category === 'حل امتحانات'; });
       out.linksDrills = sharedItems.filter(function (item) { return item && item.category === 'حل تدريبات'; });
@@ -297,7 +305,7 @@
     });
     main.appendChild(grid);
 
-    main.appendChild(el('p', 'groups-note', 'اللينكات موجودة في كل المجموعات. الملفات بس هي اللي مختلفة.'));
+    main.appendChild(el('p', 'groups-note', 'اللينكات وملفات الامتحانات موجودة في كل المجموعات. ملفات الحصص بس هي اللي مختلفة.'));
     document.title = SITE_NAME + ' — اختار مجموعتك';
   }
 
