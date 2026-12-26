@@ -262,7 +262,7 @@ content:
           extensions:
           - pdf
 - name: era-shared-exams
-  label: ملفات الامتحانات (بتظهر في كل المجموعات)
+  label: ملفات الامتحانات (كل المجموعات)
   type: file
   path: era-shared-exams.json
   operations: false
